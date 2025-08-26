@@ -1,0 +1,90 @@
+body{
+    background-color: rgb(227, 226, 224);
+}
+
+
+
+
+.head{
+    background-color:yellow;
+    display: flex;
+    justify-content: space-between;
+   align-items: center;
+   border-radius: 20px;
+    padding: 25px;
+}
+.pandi img{
+    height: 40px;
+    border-radius: 20px;
+}
+input{
+    width: 300px;
+    height: 10px;
+    border: 20px;
+    border-radius: 5px;
+    background-color: lavender;
+    color:black;
+    padding: 20px;
+    border: 3px solid black;
+    
+}
+.login a{
+        display: inline;
+        text-decoration: none;
+        font-size: 20px;
+        border-radius: 40px;
+        border-width: 5px;
+        justify-content: center;
+        
+    }
+    .cart a{
+         display: inline;
+        text-decoration: none;
+        font-size: 20px;
+        border-radius: 40px;
+        border-width: 5px;
+        justify-content: center;
+        
+    }
+
+
+      .waitlist a{
+         display: inline;
+        text-decoration: none;
+        font-size: 20px;
+        border-radius: 40px;
+        border-width: 5px;
+        justify-content: center;
+        
+      }
+
+
+      .pandi{
+        display: flex;
+      }
+
+      .iphone15 img{
+        display: flex;
+        
+        padding: 10px;
+       
+        height: 200px;
+
+      }
+
+      .phone p {
+           font-size: 16px;
+           text-align: justify;
+           display: flex;
+      }
+      .phone a{
+        padding: 10px;
+        background-color: orange;
+        text-decoration: none;
+        border-radius: 20px;
+        margin-left: 300px;
+      }
+
+    
+
+    

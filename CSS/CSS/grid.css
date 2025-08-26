@@ -1,0 +1,22 @@
+
+.main{
+    display: grid;
+    grid-template-columns: 33.33% 33.33% 33.34%;
+    grid-template-rows: 33.33% 33.33% 33.34%;
+}
+
+.content{
+    background-color: aquamarine;
+    color: black;
+    padding: 20px;
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+img{
+    height: 100px;
+    width: 200px;
+}

@@ -1,0 +1,27 @@
+body{
+    background-color: aqua;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100vh;
+    gap: 10px;
+    flex-direction: row;
+    
+
+    }
+    .pandi{
+        background-color: blue;
+        color: blanchedalmond;
+        width: 200px;
+        height: 200px;
+        padding: 30px;
+        margin:2px ;
+        border: 2px solid black;
+        border-radius: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bolder;
+        font-size: 30px;
+
+    }
