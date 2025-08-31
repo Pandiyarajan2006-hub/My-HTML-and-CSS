@@ -1,0 +1,68 @@
+<!doctype html>
+window.cancelRide = cancelRide;
+loadRides();
+```
+
+
+---
+
+
+## public/js/driver.js
+```js
+const tokenD = localStorage.getItem('token');
+const roleD = localStorage.getItem('role');
+if (!tokenD || roleD !== 'driver') window.location.href = '/driver-login.html';
+
+
+async function loadRides() {
+const res = await fetch('/api/rides/me', { headers: { Authorization: 'Bearer ' + tokenD } });
+const data = await res.json();
+const container = document.getElementById('rides');
+if (!Array.isArray(data) || data.length === 0) {
+container.innerHTML = `<div class='alert alert-info'>No rides yet.</div>`;
+return;
+}
+container.innerHTML = data.map(r => `
+<div class='card p-3 mb-2'>
+<div class='d-flex justify-content-between'>
+<div>
+<div><b>${r.pickup}</b> → <b>${r.drop}</b></div>
+<div class='small text-muted'>${r.distanceKm} km • ₹${r.fare} • ${r.status}</div>
+<div class='small'>User: ${r.user?.name}</div>
+</div>
+<div>
+${r.status === 'assigned' ? `<button class='btn btn-sm btn-success me-2' onclick="acceptRide('${r._id}')">Accept</button>` : ''}
+${r.status === 'accepted' ? `<button class='btn btn-sm btn-primary' onclick="completeRide('${r._id}')">Complete</button>` : ''}
+</div>
+</div>
+</div>
+`).join('');
+}
+
+
+async function acceptRide(id) {
+const res = await fetch(`/api/rides/${id}/accept`, { method: 'POST', headers: { Authorization: 'Bearer ' + tokenD } });
+await res.json();
+loadRides();
+}
+
+
+async function completeRide(id) {
+const res = await fetch(`/api/rides/${id}/complete`, { method: 'POST', headers: { Authorization: 'Bearer ' + tokenD } });
+await res.json();
+loadRides();
+}
+
+
+// driver status control
+const statusSel = document.getElementById('status');
+statusSel.addEventListener('change', async () => {
+await fetch('/api/drivers/status', { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenD }, body: JSON.stringify({ status: statusSel.value }) });
+});
+
+
+function logout() { localStorage.clear(); window.location.href = '/'; }
+window.logout = logout;
+
+
+loadRides();
