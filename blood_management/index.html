@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donation Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="blood.js">
+  <link rel="stylesheet" href="blood.html">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"> Blood Care System</a>
+      <div>
+        <a href="#register" class="btn btn-outline-light btn-sm me-2">Donate</a>
+        <a href="#request" class="btn btn-light btn-sm">Request</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="py-5 text-center bg-white shadow-sm">
+    <div class="container">
+      <h1 class="fw-bold text-danger">Save Life, Give Blood</h1>
+      <p class="lead">Find donors & manage blood requests easily</p>
+      <a href="#search" class="btn btn-danger">Search Donors</a>
+    </div>
+  </section>
+
+  <!-- Donor Registration -->
+  <section id="register" class="container my-5">
+    <h2 class="text-center text-danger mb-4">Donor Registration</h2>
+    <form class="row g-3 shadow p-4 bg-white rounded">
+      <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Age</label>
+        <input type="number" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Blood Group</label>
+        <select class="form-select" required>
+          <option selected disabled>Choose...</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">City</label>
+        <input type="text" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Phone</label>
+        <input type="tel" class="form-control" required>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-danger">Register</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Request Blood -->
+  <section id="request" class="container my-5">
+    <h2 class="text-center text-danger  mb-4">Request Blood</h2>
+    <form class="row g-3 shadow p-4 bg-white rounded">
+      <div class="col-md-6">
+        <label class="form-label">Patient Name</label>
+        <input type="text" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Hospital</label>
+        <input type="text" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Blood Group Needed</label>
+        <select class="form-select" required>
+          <option selected disabled>Choose...</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Contact Number</label>
+        <input type="tel" class="form-control" required>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-danger">Request</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Search Donors -->
+  <section id="search" class="container my-5">
+    <h2 class="text-center text-danger  mb-4">Search Donors</h2>
+    <form class="row g-3 shadow p-4 bg-white rounded">
+      <div class="col-md-6">
+        <label class="form-label">Blood Group</label>
+        <select class="form-select" required>
+          <option selected disabled>Choose...</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">City</label>
+        <input type="text" class="form-control" required>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-danger">Search</button>
+      </div>
+    </form>
+  </section>
+
+
+
+  <script>
+  // Donor Register Form Submit
+  document.querySelector("#register form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      name: e.target[0].value,
+      age: e.target[1].value,
+      blood_group: e.target[2].value,
+      city: e.target[3].value,
+      phone: e.target[4].value,
+    };
+    await fetch("http://localhost:5000/donors", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    alert("✅ Donor Registered");
+  });
+
+  // Request Blood Form Submit
+  document.querySelector("#request form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      patient_name: e.target[0].value,
+      hospital: e.target[1].value,
+      blood_group: e.target[2].value,
+      contact: e.target[3].value,
+    };
+    await fetch("http://localhost:5000/recipients", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    alert("✅ Blood Request Submitted");
+  });
+
+  // Search Donors
+  document.querySelector("#search form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const blood_group = e.target[0].value;
+    const city = e.target[1].value;
+    const res = await fetch(`http://localhost:5000/search?blood_group=${blood_group}&city=${city}`);
+    const donors = await res.json();
+    alert("🔍 Found Donors: " + JSON.stringify(donors));
+  });
+</script>
+
+
+  <!-- Footer -->
+  <footer class="bg-danger text-white text-center p-3">
+    <p class="mb-0">&copy; 2025  Blood Care System  | Save Life, Give Blood</p>
+  </footer>
+
+
+
+</body>
+</html>
