@@ -1,0 +1,67 @@
+<!--declare a variable with let and const examples
+
+difference between == and === with examples
+how will you declare your control statements
+do a program of calculator with arithmetic operator
+difference between return keyword and function call with examples
+differentiate onsubmit and onclick html events
+validate a password length must be above 9 characters
+syntax for for loop print "artificial " string
+reverse a for loop from 50 to 1.
+Give some examples for datatypes and how to function?-->
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+.
+
+
+<form onsubmit="alert('Form submitted!')">
+  <input type="text" required>
+  <button type="submit">Submit</button>
+  <br><br>
+</form>
+<button onclick="alert('Button clicked!')">Click me</button>
+
+<br> <br>
+
+    <!--7. Validate a password length (must be above 9 characters)?-->
+ Name <input type="text" >
+ <br> <br>
+ Password<input type="password" id="pass">
+<button onclick="validate()">Check</button>
+
+
+
+
+<script>
+function validate(){
+  let pwd = document.getElementById("pass").value;
+  if(pwd.length > 9){
+    alert("Password valid ");
+  }else{
+    alert("Password must be above 9 characters ");
+  }
+}
+</script>
+
+
+    
+</body>
+</html>
+
+

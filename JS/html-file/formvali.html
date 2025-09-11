@@ -1,0 +1,78 @@
+    <!-- var name = document.my form.value 
+var password - document.my form.password.value  -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form </title>
+</head>
+
+
+<script>
+    function validateForm() {
+        var name = document.myform.name.value;
+        var password = document.myform.password.value;
+        if (name == null || name == "") {
+            alert('Name cannot be blank');
+            return false;
+        }
+        if (password.length < 8) {
+            alert('Password must be at least 8 characters long');
+            return false;
+        }
+        return true;
+    }
+</script>
+
+
+
+
+<body>
+    <div>
+
+        <form name="my form " method="post" action="pandi.pandi ">
+         NAME<input type="text" name="name "> <br> <br>
+         PASSWORD <input type="text"  >
+         <br> <br> <br>
+         <input type="submit" >
+
+    </form>
+    </div>
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+    function validateForm() {
+        var name = document.myform.name.value;
+        var password = document.myform.password.value;
+        if (name == null || name == "") {
+            alert('Name cannot be blank');
+            return false;
+        }
+        if (password.length < 8) {
+            alert('Password must be at least 8 characters long');
+            return false;
+        }
+        return true;
+    }
+</script>
+<body style="background-color: beige; display: flex; justify-content: center; align-items: center; padding: 40px; " >
+    <form name='myform' method='post' action="abc.php" onsubmit="return validateForm();">
+        NAME:<input type="text" name="name"> <br><br>
+        PASSWORD:<input type="password" name="password"> <br><br>
+        <input type="submit" value="submit">
+    </form>
+</body>
+</html>

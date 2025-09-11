@@ -1,0 +1,2 @@
+//variable declartion
+let bookname;
